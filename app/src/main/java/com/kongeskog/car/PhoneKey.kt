@@ -405,7 +405,7 @@ class PhoneKeyService : Service() {
         val text = if (count > 1) "Phone key active · $count cars" else "Phone key active"
         startForeground(
             NOTICE,
-            Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_stat_car).setContentTitle("Car")
+            Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_stat_car).setContentTitle("Gnist")
                 .setContentText(text).setOngoing(true).setShowWhen(false).build(),
         )
     }

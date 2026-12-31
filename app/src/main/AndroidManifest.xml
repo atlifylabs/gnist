@@ -30,7 +30,7 @@
     </queries>
 
     <application
-        android:label="Car"
+        android:label="Gnist"
         android:icon="@drawable/ic_car"
         android:theme="@style/EinkTheme"
         android:allowBackup="false">
