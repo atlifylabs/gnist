@@ -1,11 +1,13 @@
-# Gnist — Repository Agent Rules
+# AGENTS.md — `atlifylabs/gnist`
 
-Follow [`atlifylabs/standards`](https://github.com/atlifylabs/standards).
+Inherits global rules from [`../standards/AGENTS.md`](../standards/AGENTS.md) and visual tokens from [`../standards/DESIGN.md`](../standards/DESIGN.md).
 
-- **Name:** Gnist (*spark* in Norwegian; formerly Calm Car; appears as **Car** on the phone)
-- **License:** Apache-2.0
-- **Android `applicationId`:** Keep `com.kongeskog.car` + existing keystore so live BLE car key pairings upgrade seamlessly.
-- **Tesla Public Key Continuity:** Keep `kompakt-car.vercel.app` active (or dual-hosted on `gnist.atlify.com`) for existing paired vehicles.
-- **Hardware Safety:** Never send unlock/frunk/start commands to a real vehicle without explicit user approval.
-- **Build & Test:** `gradle testReleaseUnitTest`
-- **Privacy:** Commit strictly as `kongeskog <330192975+kongeskog@users.noreply.github.com>`. Never commit `command-key.pem`, `com.tesla.3p.public-key.pem`, `keystore.properties`, `release.keystore`, or `local.properties`.
+## Build & Test
+- Unit tests & release APK: `gradle testReleaseUnitTest assembleRelease` (with `ANDROID_HOME` set).
+- Device testing: always launch Demo mode (`adb shell am start -n com.kongeskog.car/.MainActivity --ez demo true --ez dark true|false`).
+
+## Repo Invariants
+- **Preserve `applicationId = "com.kongeskog.car"`** and existing `Store` / `Vault` BLE vehicle key storage so existing Mudita Kompakt installs upgrade in-place without losing Tesla phone-key pairing.
+- Never send live commands to a real vehicle or expose real VINs/locations during testing.
+- `CarVisual.kt` resolves `Color.White` -> `palette.canvas` and `Color.Black` -> `palette.ink` dynamically at draw time.
+- Never trigger `sync-forum.yml` unless explicitly instructed.
