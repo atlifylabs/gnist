@@ -1,9 +1,11 @@
 <img src="docs/icon.svg" width="96" alt="Calm Car icon" align="right">
 <br/>
 
-# Calm Car
+# Gnist
 
-A Tesla remote for the [Mudita Kompakt](https://mudita.com/), designed for its E Ink screen: black on white and no
+*Formerly Calm Car — part of [Atlify Labs](https://atlify.com) (`Apache-2.0`).*
+
+A Tesla remote & offline-first BLE phone key for the [Mudita Kompakt](https://mudita.com/), designed for its E Ink screen: black on white and no
 animation. It reads the car when you open it and does what you tap, and otherwise leaves both the phone and
 the car alone.
 

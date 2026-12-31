@@ -1,4 +1,5 @@
 import java.util.Properties
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
@@ -28,8 +29,8 @@ android {
         applicationId = "com.kongeskog.car"
         minSdk = 31
         targetSdk = 31 // the Kompakt runs Android 12
-        versionCode = 12
-        versionName = "1.6.1"
+        versionCode = 1007000
+        versionName = "1.7.0"
         buildConfigField("String", "API_BASE", "\"$apiBase\"")
     }
     // The release key stays out of the repository: its location and passwords come from keystore.properties
@@ -64,13 +65,14 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
     buildFeatures {
         compose = true
         buildConfig = true
     }
     lint { disable += "ExpiredTargetSdkVersion" }
 }
+
+kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_17 } }
 
 // Tesla's .proto files in src/main/proto are compiled as they are; tools/update-protos.sh refreshes them.
 protobuf {
@@ -86,7 +88,7 @@ dependencies {
     implementation("com.mudita:MMD:1.0.2")
     implementation("androidx.activity:activity-compose:1.10.1")
     implementation("androidx.compose.material:material-icons-extended:1.7.3")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
     implementation("com.google.protobuf:protobuf-javalite:3.25.5")
 
     testImplementation("junit:junit:4.13.2")
