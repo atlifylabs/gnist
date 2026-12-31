@@ -1,5 +1,6 @@
 package com.kongeskog.car
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -253,6 +254,7 @@ fun QuickControlsScreen(initialSlot: Int?, onBack: () -> Unit) {
                         selectedControl = null
                     },
                     modifier = Modifier.padding(end = 8.dp).height(38.dp),
+                    border = BorderStroke(2.dp, LocalGnistPalette.current.ink),
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                 ) {
                     TextMMD("Reset", style = MaterialTheme.typography.bodyMedium, maxLines = 1)
@@ -343,6 +345,7 @@ private fun SlotFrame(
     modifier: Modifier = Modifier,
     content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit,
 ) {
+    val palette = LocalGnistPalette.current
     val shape = RoundedCornerShape(8.dp)
     Box(modifier) {
         if (picked) {
@@ -351,7 +354,7 @@ private fun SlotFrame(
                 val stroke = 2.dp.toPx()
                 val radius = 11.dp.toPx()
                 drawRoundRect(
-                    Color.Black,
+                    palette.ink,
                     Offset(-pad, -pad),
                     Size(size.width + pad * 2, size.height + pad * 2),
                     CornerRadius(radius),
@@ -362,7 +365,7 @@ private fun SlotFrame(
         Box(
             Modifier.matchParentSize()
                 .clip(shape)
-                .border(if (picked) 2.5.dp else 1.dp, Color.Black, shape),
+                .border(if (picked) 2.5.dp else 1.dp, palette.ink, shape),
             contentAlignment = Alignment.Center,
             content = content,
         )

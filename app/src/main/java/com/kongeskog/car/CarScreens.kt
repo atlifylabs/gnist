@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material.icons.outlined.AcUnit
 import androidx.compose.material.icons.outlined.Air
@@ -328,7 +329,14 @@ fun MediaScreen(onBack: () -> Unit) = CarScreen("Media", onBack) { car, idle ->
     ) {
         @Composable
         fun key(icon: androidx.compose.ui.graphics.vector.ImageVector, name: String, command: Command) {
-            OutlinedButtonMMD({ Repo.run(command) }, Modifier.weight(1f).height(48.dp), enabled = idle, contentPadding = PaddingValues(0.dp)) {
+            val palette = LocalGnistPalette.current
+            OutlinedButtonMMD(
+                onClick = { Repo.run(command) },
+                modifier = Modifier.weight(1f).height(48.dp),
+                enabled = idle,
+                border = BorderStroke(2.dp, if (idle) palette.ink else palette.ink.copy(alpha = 0.35f)),
+                contentPadding = PaddingValues(0.dp),
+            ) {
                 if (Repo.pending == command) TextMMD(WAITING, fontWeight = FontWeight.Bold, maxLines = 1) else Icon(icon, name, Modifier.size(28.dp))
             }
         }

@@ -12,6 +12,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
@@ -36,9 +37,14 @@ import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Remove
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
@@ -47,6 +53,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -61,6 +68,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.mudita.mmd.ThemeMMD
 import com.mudita.mmd.components.buttons.OutlinedButtonMMD
 import com.mudita.mmd.components.divider.HorizontalDividerMMD
 import com.mudita.mmd.components.switcher.SwitchMMD
@@ -69,6 +77,114 @@ import com.mudita.mmd.components.top_app_bar.TopAppBarMMD
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+
+enum class GnistAppearance(val key: String, val label: String) {
+    SYSTEM("system", "System"),
+    LIGHT("light", "Light"),
+    DARK("dark", "Dark"),
+    ;
+
+    fun resolveDark(systemInDarkTheme: Boolean): Boolean = when (this) {
+        SYSTEM -> systemInDarkTheme
+        LIGHT -> false
+        DARK -> true
+    }
+
+    fun next(): GnistAppearance = when (this) {
+        SYSTEM -> LIGHT
+        LIGHT -> DARK
+        DARK -> SYSTEM
+    }
+
+    companion object {
+        fun fromKey(key: String?): GnistAppearance =
+            entries.firstOrNull { it.key.equals(key, ignoreCase = true) } ?: SYSTEM
+    }
+}
+
+@Immutable
+data class GnistPalette(
+    val canvas: Color,
+    val surface: Color,
+    val ink: Color,
+    val muted: Color,
+    val isDark: Boolean,
+)
+
+val LightGnistPalette = GnistPalette(
+    canvas = Color.White,
+    surface = Color.White,
+    ink = Color.Black,
+    muted = Color.Black,
+    isDark = false,
+)
+
+val DarkGnistPalette = GnistPalette(
+    canvas = Color.Black,
+    surface = Color(0xFF141414),
+    ink = Color.White,
+    muted = Color(0xFFD4D4D4),
+    isDark = true,
+)
+
+val LocalGnistPalette = staticCompositionLocalOf { LightGnistPalette }
+
+private val GnistLightColorScheme = lightColorScheme(
+    primary = Color.Black,
+    onPrimary = Color.White,
+    primaryContainer = Color.Black,
+    onPrimaryContainer = Color.White,
+    secondary = Color.Black,
+    onSecondary = Color.White,
+    secondaryContainer = Color.Black,
+    onSecondaryContainer = Color.White,
+    background = Color.White,
+    onBackground = Color.Black,
+    surface = Color.White,
+    onSurface = Color.Black,
+    surfaceVariant = Color.White,
+    onSurfaceVariant = Color.Black,
+    outline = Color.Black,
+    outlineVariant = Color.Black,
+)
+
+private val GnistDarkColorScheme = darkColorScheme(
+    primary = Color.White,
+    onPrimary = Color.Black,
+    primaryContainer = Color.White,
+    onPrimaryContainer = Color.Black,
+    secondary = Color.White,
+    onSecondary = Color.Black,
+    secondaryContainer = Color.White,
+    onSecondaryContainer = Color.Black,
+    background = Color.Black,
+    onBackground = Color.White,
+    surface = Color.Black,
+    onSurface = Color.White,
+    surfaceVariant = Color(0xFF141414),
+    onSurfaceVariant = Color(0xFFD4D4D4),
+    outline = Color.White,
+    outlineVariant = Color(0xFFD4D4D4),
+)
+
+@Composable
+fun GnistTheme(
+    appearance: GnistAppearance = GnistAppearance.SYSTEM,
+    darkOverride: Boolean? = null,
+    content: @Composable () -> Unit,
+) {
+    val isDark = darkOverride ?: appearance.resolveDark(isSystemInDarkTheme())
+    val palette = if (isDark) DarkGnistPalette else LightGnistPalette
+    val colorScheme = if (isDark) GnistDarkColorScheme else GnistLightColorScheme
+    ThemeMMD(colorScheme = colorScheme) {
+        CompositionLocalProvider(
+            LocalGnistPalette provides palette,
+            LocalContentColor provides palette.ink,
+        ) {
+            content()
+        }
+    }
+}
 
 /** False while the app is in the background, so nothing fetches or redraws off-screen. */
 val LocalResumed = compositionLocalOf { true }
@@ -292,7 +408,13 @@ fun Note(text: String, modifier: Modifier = Modifier, action: String? = null, on
 /** Outlined: a full-width black fill is slow to draw on e-ink and leaves a ghost behind. */
 @Composable
 fun WideButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
-    OutlinedButtonMMD(onClick, modifier.fillMaxWidth().height(56.dp), enabled = enabled) {
+    val palette = LocalGnistPalette.current
+    OutlinedButtonMMD(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth().height(56.dp),
+        enabled = enabled,
+        border = BorderStroke(2.dp, if (enabled) palette.ink else palette.ink.copy(alpha = 0.35f)),
+    ) {
         TextMMD(text, style = MaterialTheme.typography.titleMedium, maxLines = 1)
     }
 }
@@ -303,7 +425,14 @@ const val WAITING = "· · ·"
 /** With [busy] the label gives way to [WAITING] without the button changing size. */
 @Composable
 fun SmallButton(text: String, enabled: Boolean = true, busy: Boolean = false, onClick: () -> Unit) {
-    OutlinedButtonMMD(onClick, Modifier.height(48.dp), enabled = enabled, contentPadding = PaddingValues(horizontal = 16.dp)) {
+    val palette = LocalGnistPalette.current
+    OutlinedButtonMMD(
+        onClick = onClick,
+        modifier = Modifier.height(48.dp),
+        enabled = enabled,
+        border = BorderStroke(2.dp, if (enabled) palette.ink else palette.ink.copy(alpha = 0.35f)),
+        contentPadding = PaddingValues(horizontal = 16.dp),
+    ) {
         Box(contentAlignment = Alignment.Center) {
             TextMMD(text, Modifier.alpha(if (busy) 0f else 1f), style = MaterialTheme.typography.bodyLarge, maxLines = 1)
             if (busy) TextMMD(WAITING, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold, maxLines = 1)
@@ -425,12 +554,13 @@ fun QuickAction(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
+    val palette = LocalGnistPalette.current
     val shape = RoundedCornerShape(8.dp)
     Box(
         modifier
             .height(48.dp)
             .clip(shape)
-            .border(if (active) 3.dp else 1.dp, Color.Black, shape)
+            .border(if (active) 3.dp else 1.dp, palette.ink, shape)
             .combinedClickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -472,15 +602,17 @@ fun ChoiceRow(label: String, chosen: Boolean, command: Command) {
 /** Minus, the value, plus. The value keeps a fixed width so the buttons never move. */
 @Composable
 fun Stepper(value: String, enabled: Boolean, onLess: () -> Unit, onMore: () -> Unit) {
+    val palette = LocalGnistPalette.current
+    val border = BorderStroke(2.dp, if (enabled) palette.ink else palette.ink.copy(alpha = 0.35f))
     val padding = PaddingValues(0.dp)
-    OutlinedButtonMMD(onLess, Modifier.size(48.dp), enabled = enabled, contentPadding = padding) {
+    OutlinedButtonMMD(onLess, Modifier.size(48.dp), enabled = enabled, border = border, contentPadding = padding) {
         Icon(Icons.Outlined.Remove, "Less")
     }
     TextMMD(
         value, Modifier.width(80.dp), textAlign = TextAlign.Center, maxLines = 1,
         style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
     )
-    OutlinedButtonMMD(onMore, Modifier.size(48.dp), enabled = enabled, contentPadding = padding) {
+    OutlinedButtonMMD(onMore, Modifier.size(48.dp), enabled = enabled, border = border, contentPadding = padding) {
         Icon(Icons.Outlined.Add, "More")
     }
 }
@@ -542,17 +674,18 @@ fun <T> dialled(actual: T, send: (T) -> Unit): Dial<T> {
  */
 @Composable
 fun BatteryBar(percent: Int, limit: Int?, modifier: Modifier = Modifier) {
+    val palette = LocalGnistPalette.current
     Canvas(modifier.width(38.dp).height(16.dp)) {
         val line = 1.6.dp.toPx()
         val capW = 3.dp.toPx()
         val capGap = 1.5.dp.toPx()
         val bodyW = size.width - capW - capGap
         val corner = CornerRadius(3.dp.toPx())
-        drawRoundRect(Color.Black, Offset(line / 2, line / 2), Size(bodyW - line, size.height - line), corner, Stroke(line))
+        drawRoundRect(palette.ink, Offset(line / 2, line / 2), Size(bodyW - line, size.height - line), corner, Stroke(line))
         // Battery positive terminal nub on the right.
         val capH = size.height * 0.46f
         drawRoundRect(
-            Color.Black,
+            palette.ink,
             Offset(bodyW + capGap, (size.height - capH) / 2f),
             Size(capW, capH),
             CornerRadius(1.dp.toPx()),
@@ -560,11 +693,11 @@ fun BatteryBar(percent: Int, limit: Int?, modifier: Modifier = Modifier) {
         val pad = line * 1.8f
         val innerW = (bodyW - 2 * pad).coerceAtLeast(0f)
         val innerH = (size.height - 2 * pad).coerceAtLeast(0f)
-        drawRect(Color.Black, Offset(pad, pad), Size(innerW * percent.coerceIn(0, 100) / 100f, innerH))
+        drawRect(palette.ink, Offset(pad, pad), Size(innerW * percent.coerceIn(0, 100) / 100f, innerH))
         if (limit != null && limit in 1..99) {
             val x = pad + innerW * limit / 100f
-            drawLine(Color.White, Offset(x, line), Offset(x, size.height - line), 2.4f * line)
-            drawLine(Color.Black, Offset(x, 0f), Offset(x, size.height), line)
+            drawLine(palette.canvas, Offset(x, line), Offset(x, size.height - line), 2.4f * line)
+            drawLine(palette.ink, Offset(x, 0f), Offset(x, size.height), line)
         }
     }
 }

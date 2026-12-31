@@ -6,21 +6,37 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.mudita.mmd.ThemeMMD
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.core.view.WindowInsetsControllerCompat
 
 class MainActivity : ComponentActivity() {
     private var resumed by mutableStateOf(true)
+    private var intentDarkOverride by mutableStateOf<Boolean?>(null)
+
+    private fun readDarkOverride(intent: Intent?): Boolean? {
+        if (intent == null) return null
+        if ((intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return null
+        if (intent.hasExtra("dark")) return intent.getBooleanExtra("dark", false)
+        return when (intent.getStringExtra("theme")?.lowercase()) {
+            "dark" -> true
+            "light" -> false
+            else -> null
+        }
+    }
 
     private fun wantsDemo(intent: Intent?): Boolean {
         if (intent == null) return false
@@ -41,12 +57,24 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         Store.init(this)
         val demo = wantsDemo(intent)
+        intentDarkOverride = readDarkOverride(intent)
         applyRequestedVin(intent, demo)
         // `adb shell am start -n com.kongeskog.car/.MainActivity --ez demo true` shows made-up cars for this
         // launch only, whatever the phone is set up with: for screenshots, and for trying things safely.
         Repo.init(forceDemo = demo)
         setContent {
-            ThemeMMD {
+            val isDark = intentDarkOverride ?: Store.appearance.resolveDark(isSystemInDarkTheme())
+            LaunchedEffect(isDark) {
+                val barColor = if (isDark) Color.Black.toArgb() else Color.White.toArgb()
+                @Suppress("DEPRECATION")
+                window.statusBarColor = barColor
+                @Suppress("DEPRECATION")
+                window.navigationBarColor = barColor
+                val ctrl = WindowInsetsControllerCompat(window, window.decorView)
+                ctrl.isAppearanceLightStatusBars = !isDark
+                ctrl.isAppearanceLightNavigationBars = !isDark
+            }
+            GnistTheme(appearance = Store.appearance, darkOverride = intentDarkOverride) {
                 CompositionLocalProvider(LocalResumed provides resumed) { App() }
             }
         }
@@ -55,6 +83,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        readDarkOverride(intent)?.let { intentDarkOverride = it }
         val demo = wantsDemo(intent)
         val requested = if (!demo && (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) {
             intent.getStringExtra(ChargeWatch.EXTRA_VIN)?.trim()?.uppercase().orEmpty()

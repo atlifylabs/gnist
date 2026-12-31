@@ -105,6 +105,9 @@ fun SettingsScreen(
                 if (kalmerInstalled) SettingRow("Show on home screen", Store.shareSummary) { Store.saveShareSummary(it) }
             }
             SettingRow("Status bar", Store.statusBar) { Store.saveStatusBar(it) }
+            LineRow("Appearance", onClick = { Store.saveAppearance(Store.appearance.next()) }) {
+                Value(Store.appearance.label)
+            }
             LineRow("Version") { Value(BuildConfig.VERSION_NAME) }
         }
     }

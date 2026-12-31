@@ -70,6 +70,7 @@ object Store {
         buzz = prefs.getBoolean("buzz", true)
         quickControls = QuickControl.parse(prefs.getString("quick_controls", null))
         statusBar = prefs.getBoolean("status_bar", false)
+        appearance = GnistAppearance.fromKey(prefs.getString("appearance_mode", null))
         shareSummary = prefs.getBoolean("share_summary", false)
         showRange = prefs.getBoolean("unit_battery_range", false)
         unitChoices = Unit3(choice("unit_miles"), choice("unit_fahrenheit"), choice("unit_psi"))
@@ -504,6 +505,15 @@ object Store {
     fun saveStatusBar(on: Boolean) {
         statusBar = on
         prefs.edit().putBoolean("status_bar", on).apply()
+    }
+
+    /** E-Ink display appearance: System, Light, or Dark. */
+    var appearance by mutableStateOf(GnistAppearance.SYSTEM)
+        private set
+
+    fun saveAppearance(mode: GnistAppearance) {
+        appearance = mode
+        prefs.edit().putString("appearance_mode", mode.key).apply()
     }
 
     /** Whether a locked car is refused when this phone has not been carried for a while, against a relayed signal. */

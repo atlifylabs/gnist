@@ -177,6 +177,7 @@ fun CarVisual(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val palette = LocalGnistPalette.current
     val compiled = remember(model) { CarVisualAssets.load(context.applicationContext, model) }
     val active = remember(spec) { visibleCarLayers(spec) }
     Canvas(modifier.fillMaxWidth().aspectRatio(compiled.viewW / compiled.viewH)) {
@@ -190,11 +191,14 @@ fun CarVisual(
             for (id in active) {
                 val ops = compiled.layers[id] ?: continue
                 for (op in ops) {
-                    op.fill?.let { drawPath(op.path, color = it, style = Fill) }
-                    op.stroke?.let { strokeColor ->
+                    op.fill?.let { c ->
+                        val resolved = if (c == Color.White) palette.canvas else palette.ink
+                        drawPath(op.path, color = resolved, style = Fill)
+                    }
+                    op.stroke?.let {
                         drawPath(
                             op.path,
-                            color = strokeColor,
+                            color = palette.ink,
                             style = Stroke(
                                 width = op.strokeWidth,
                                 cap = StrokeCap.Round,
