@@ -31,11 +31,13 @@ gradle testReleaseUnitTest
 # Release APK (uses debug signing if keystore.properties is absent)
 gradle assembleRelease
 
-# Upgrade in place without losing paired Bluetooth phone keys
+# Only upgrade with the same signing key as the installed app
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-Launch with a synthetic demo vehicle (no real car touched):
+A debug key cannot replace a production signature. If the installer rejects the APK, keep the existing installation and its BLE keys intact. Use a compatible signed release or a separate test device.
+
+Launch with a synthetic demo vehicle.
 
 ```bash
 adb shell am start -n com.kongeskog.car/.MainActivity --ez demo true
@@ -43,7 +45,7 @@ adb shell am start -n com.kongeskog.car/.MainActivity --ez demo true
 
 ## Technical Notes
 
-- **Package continuity:** The Android `applicationId` remains `com.kongeskog.car` (launcher label **Car**) so existing devices upgrade in place without re-pairing BLE keys.
+- **Package continuity:** The Android `applicationId` remains `com.kongeskog.car` (launcher label **Gnist**) so existing devices upgrade in place without re-pairing BLE keys.
 - **Independent project:** Gnist is not affiliated with or endorsed by Tesla or Mudita.
 - **Screenshots:** Stored under `docs/screenshots/` for [atlify.com/gnist](https://atlify.com/gnist).
 
