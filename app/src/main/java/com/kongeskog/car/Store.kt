@@ -664,7 +664,7 @@ object Store {
                 use(JSONObject(file.readText()))
                 taken = true
             } catch (e: Exception) {
-                Log.w("Car", "could not take $name left by the PC: $e")
+                Log.w("Gnist", "could not take $name left by the PC: $e")
             } finally {
                 file.delete()
             }

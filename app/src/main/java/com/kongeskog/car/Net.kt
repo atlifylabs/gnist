@@ -30,7 +30,7 @@ object Http {
                 c.outputStream.use { it.write(body.toByteArray()) }
             }
             val code = c.responseCode
-            Log.i("Car", "$method ${c.url.host}${c.url.path} $code")
+            Log.i("Gnist", "$method ${c.url.host}${c.url.path} $code")
             val stream = if (code in 200..299) c.inputStream else c.errorStream
             val text = stream?.bufferedReader()?.use { it.readText() }.orEmpty()
             if (code !in 200..299) throw ApiError(code, text)

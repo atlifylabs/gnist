@@ -452,7 +452,7 @@ object Bluetooth {
             } catch (e: Busy) {
                 last = CarError("The car is busy. Try again.")
             } catch (e: Untrusted) {
-                Log.w("Car", "bluetooth: ${e.message}")
+                Log.w("Gnist", "bluetooth: ${e.message}")
                 throw CarError("The car's reply could not be verified.$unsure")
             } catch (e: Dropped) {
                 if (quick && !sentCommand) throw NotReached("The connection dropped")
@@ -544,7 +544,7 @@ object Bluetooth {
                 got++
             } catch (e: CarError) {
                 lastError = e
-                Log.i("Car", "bluetooth: $name missing: ${e.message}")
+                Log.i("Gnist", "bluetooth: $name missing: ${e.message}")
             }
         }
         if (got == 0) throw lastError ?: CarError("The car did not answer")
@@ -556,7 +556,7 @@ object Bluetooth {
                 c.windowOpenDriverRear || c.windowOpenPassengerRear
             if (whole || !hasAll || anyOpen) {
                 Log.i(
-                    "Car",
+                    "Gnist",
                     "bluetooth: closures win has=(fd=${c.hasWindowOpenDriverFront()},fp=${c.hasWindowOpenPassengerFront()},rd=${c.hasWindowOpenDriverRear()},rp=${c.hasWindowOpenPassengerRear()})" +
                         " open=(fd=${c.windowOpenDriverFront},fp=${c.windowOpenPassengerFront},rd=${c.windowOpenDriverRear},rp=${c.windowOpenPassengerRear})",
                 )
@@ -575,7 +575,7 @@ object Bluetooth {
             try {
                 all.mergeFrom(data(ch, link, vin, ask = extra))
             } catch (e: CarError) {
-                Log.i("Car", "bluetooth: part of the reading is missing: ${e.message}")
+                Log.i("Gnist", "bluetooth: part of the reading is missing: ${e.message}")
             }
         }
         NearReading(status, all.build())

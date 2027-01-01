@@ -132,7 +132,7 @@ fun Command.encode(): Encoded = when (this) {
 }
 
 /** What the app's schedules are called in the car's own list. */
-private const val SCHEDULE_NAME = "Car app"
+private const val SCHEDULE_NAME = "Gnist"
 
 /** The car answered a command itself and refused it, with [reason] as it gave it. */
 class Refused(val reason: String) : CarError("The car refused: ${reason.ifBlank { "no reason given" }}")

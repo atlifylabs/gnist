@@ -100,7 +100,7 @@ fun HomeScreen(open: (Page) -> Unit, onCustomizeQuick: (Int?) -> Unit = {}) {
 
     Column(Modifier.fillMaxSize()) {
         if (car == null) {
-            val fallbackTitle = if (Repo.unset) "Car" else Store.savedCar(activeVin)?.displayName ?: "Car"
+            val fallbackTitle = if (Repo.unset) "Gnist" else Store.savedCar(activeVin)?.displayName ?: "Car"
             HomeHeader(fallbackTitle, Modifier.padding(top = 8.dp))
             HorizontalDividerMMD(thickness = 1.dp)
         }

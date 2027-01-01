@@ -165,7 +165,7 @@ private object CarVisualAssets {
         }
         CompiledModel(w, h, layers)
     } catch (e: Exception) {
-        Log.e("Car", "could not load car visual asset for ${model.id}: $e")
+        Log.e("Gnist", "could not load car visual asset for ${model.id}: $e")
         null
     }
 }

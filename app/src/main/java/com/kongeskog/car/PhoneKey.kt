@@ -54,7 +54,7 @@ object Approach {
 
     fun note(context: Context, text: String) {
         val line = "${LocalDateTime.now().format(clock)} $text"
-        Log.i("Car", "approach: $text")
+        Log.i("Gnist", "approach: $text")
         recent.add(line)
         while (recent.size > KEPT) recent.removeAt(0)
         runCatching {
@@ -742,7 +742,7 @@ class PhoneKeyService : Service() {
 
         /**
          * True when Android/MuditaOS has set `RUN_ANY_IN_BACKGROUND=ignore` ("Restricted" battery mode),
-         * which demotes foreground services on app pause and kills [PhoneKeyService] ~60s after leaving Car.
+         * which demotes foreground services on app pause and kills [PhoneKeyService] ~60s after leaving Gnist.
          */
         fun backgroundRestricted(context: Context): Boolean =
             context.getSystemService(android.app.ActivityManager::class.java)?.isBackgroundRestricted == true
@@ -790,7 +790,7 @@ class PhoneKeyService : Service() {
                     context.startForegroundService(intent)
                 } catch (e: Exception) {
                     // Android 12 may refuse while the app is in the background; the next time it opens will do.
-                    Log.i("Car", "phone key service not started: $e")
+                    Log.i("Gnist", "phone key service not started: $e")
                 }
             } else if (running) {
                 runCatching { context.stopService(Intent(context, PhoneKeyService::class.java)) }

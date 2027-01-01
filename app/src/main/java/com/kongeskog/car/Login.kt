@@ -42,7 +42,7 @@ object Login {
             try {
                 ServerSocket(PORT, 4, InetAddress.getByName(address)).also { it.soTimeout = WAIT_MS }
             } catch (e: Exception) {
-                Log.i("Car", "not listening on $address: $e")
+                Log.i("Gnist", "not listening on $address: $e")
                 null
             }
         }
@@ -95,7 +95,7 @@ object Login {
         socket.soTimeout = 10_000
         val target = socket.getInputStream().bufferedReader().readLine()?.split(' ')?.getOrNull(1).orEmpty()
         val hit = target.substringBefore('?') == "/callback"
-        val body = if (hit) "<!doctype html><meta name=viewport content='width=device-width'><h2>Done. Go back to Car.</h2>" else ""
+        val body = if (hit) "<!doctype html><meta name=viewport content='width=device-width'><h2>Done. Go back to Gnist.</h2>" else ""
         socket.getOutputStream().write(
             ("HTTP/1.1 ${if (hit) "200 OK" else "404 Not Found"}\r\nContent-Type: text/html; charset=utf-8\r\n" +
                 "Content-Length: ${body.toByteArray().size}\r\nConnection: close\r\n\r\n$body").toByteArray(),
@@ -128,7 +128,7 @@ object Login {
                 }
             }
         } catch (e: ApiError) {
-            Log.w("Car", "sign-in refused: ${e.code} ${e.body.take(200)}")
+            Log.w("Gnist", "sign-in refused: ${e.code} ${e.body.take(200)}")
             "Tesla refused the sign-in (${e.code})"
         } catch (e: Exception) {
             "No connection"

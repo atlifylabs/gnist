@@ -82,7 +82,7 @@ fun BluetoothScreen(onBack: () -> Unit, onAddCar: () -> Unit) {
             }
             !allowed -> Guide(
                 step(2), "Allow Bluetooth",
-                "Android also asks for location, because seeing nearby Bluetooth devices can reveal where you are. Car uses this phone's position only to show how far away the car is, and it never leaves the phone.",
+                "Android also asks for location, because seeing nearby Bluetooth devices can reveal where you are. Gnist uses this phone's position only to show how far away the car is, and it never leaves the phone.",
             ) {
                 WideButton("Allow", enabled = idle) { ask.launch(Bluetooth.PERMISSIONS) }
             }
@@ -129,7 +129,7 @@ fun BluetoothScreen(onBack: () -> Unit, onAddCar: () -> Unit) {
                             SmallButton("Settings") { openAppSettings(context) }
                         }
                         TextMMD(
-                            "Android is restricting Car in the background, so unlock on approach and walk-away lock stop a minute after closing the app. Open Settings → Battery → Unrestricted.",
+                            "Android is restricting Gnist in the background, so unlock on approach and walk-away lock stop a minute after closing the app. Open Settings → Battery → Unrestricted.",
                             Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
                             style = MaterialTheme.typography.bodySmall,
                         )

@@ -742,7 +742,7 @@ fun openInMaps(context: Context, position: Position, name: String): String? {
     } catch (e: Exception) {
         // No maps app that takes links: fall through to Mudita's.
     }
-    context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Car", at))
+    context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Gnist", at))
     val maps = context.packageManager.getLaunchIntentForPackage("com.mudita.maps") ?: return "Copied. No maps app found."
     context.startActivity(maps.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     return "Copied. Paste into the Maps search."

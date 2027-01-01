@@ -298,7 +298,7 @@ object Repo {
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Log.i("Car", "background fleet car list sync skipped: ${e.message}")
+                Log.i("Gnist", "background fleet car list sync skipped: ${e.message}")
             }
         }
     }
@@ -457,7 +457,7 @@ object Repo {
             } catch (e: IOException) {
                 if (targetVin == activeVin()) alertsError = "No connection"
             } catch (e: Exception) {
-                Log.e("Car", "alerts failed", e)
+                Log.e("Gnist", "alerts failed", e)
                 if (targetVin == activeVin()) alertsError = "Could not load alerts"
             } finally {
                 if (targetVin == activeVin()) alertsLoading = false
@@ -483,11 +483,11 @@ object Repo {
         // When Tesla marks the car in service, check Fleet so clearing service status is picked up promptly.
         if (!demo && !nearbyOnly && !servicing && Store.bluetoothAdded(vin) && Bluetooth.connected(vin)) {
             try {
-                return Nearby(Store.app).state(vin).also { Log.i("Car", "reading: over the open Bluetooth connection") }
+                return Nearby(Store.app).state(vin).also { Log.i("Gnist", "reading: over the open Bluetooth connection") }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Log.i("Car", "reading over Bluetooth failed, asking Tesla: ${e.message}")
+                Log.i("Gnist", "reading over Bluetooth failed, asking Tesla: ${e.message}")
             }
         }
         return link.state(vin)
@@ -533,7 +533,7 @@ object Repo {
                 } catch (e: kotlinx.coroutines.CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    Log.i("Car", "glance failed: ${e.message}")
+                    Log.i("Gnist", "glance failed: ${e.message}")
                 }
             }
         }
@@ -614,7 +614,7 @@ object Repo {
         if (!demo && !quiet) {
             // What was and was not in the reading, never the values: enough to see why something shows as a dash.
             fun has(o: org.json.JSONObject?) = "vin=${o?.has("vin")} odometer=${o?.optJSONObject("vehicle_state")?.has("odometer")} blocks=${o?.keys()?.asSequence()?.filter { o.optJSONObject(it) != null }?.joinToString(",")}"
-            Log.i("Car", "reading: asleep=${r.asleep} new[${has(r.data)}] stored[${has(Store.reading(rVin)?.first)}]")
+            Log.i("Gnist", "reading: asleep=${r.asleep} new[${has(r.data)}] stored[${has(Store.reading(rVin)?.first)}]")
         }
         if (r.asleep && !demo) carryOver(r.data, Store.reading(rVin)?.first)
         val read = shown(r.data)
@@ -657,7 +657,7 @@ object Repo {
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Log.i("Car", "reading after a command failed: $e")
+                Log.i("Gnist", "reading after a command failed: $e")
             }
         }
     }
@@ -694,7 +694,7 @@ object Repo {
             } catch (e: IOException) {
                 problem = "No connection"
             } catch (e: Exception) {
-                Log.e("Car", "unexpected", e)
+                Log.e("Gnist", "unexpected", e)
                 problem = "Something went wrong"
             } finally {
                 busy = null
@@ -811,11 +811,11 @@ object Repo {
                 val existing = if (vin == Store.vin) position else Store.position(vin)
                 if (existing?.let { it.at > at.at } == true) return@launch
                 place(vin, at)
-                Log.i("Car", "position [$vin]: read over Bluetooth")
+                Log.i("Gnist", "position [$vin]: read over Bluetooth")
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Log.i("Car", "position over Bluetooth failed [$vin]: ${e.message}")
+                Log.i("Gnist", "position over Bluetooth failed [$vin]: ${e.message}")
             }
         }
     }
@@ -940,7 +940,7 @@ object Repo {
                 if (command != Command.Flash && command != Command.Honk && command != Command.Start) confirmLater()
                 return
             } catch (e: NotReached) {
-                Log.i("Car", "bluetooth first: ${e.message}")
+                Log.i("Gnist", "bluetooth first: ${e.message}")
                 busy = "Sending to the car"
             } catch (e: Refused) {
                 if (handleRefused(vin, command, security, e)) return
@@ -949,7 +949,7 @@ object Repo {
                 // Commands that only set a value (including Lock/Unlock) can safely fall back to Tesla.
                 // Toggles, steps, and irreversible/timed actions (Trunk, Frunk, Start, Media) never do.
                 if (!command.repeatable) throw e
-                Log.i("Car", "bluetooth first failed, sending through Tesla: ${e.message}")
+                Log.i("Gnist", "bluetooth first failed, sending through Tesla: ${e.message}")
                 busy = "Sending to the car"
             }
         }

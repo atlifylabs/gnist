@@ -74,7 +74,7 @@ object ChargeWatch {
         if (fresh) Store.setWatchTries(vin, 0)
         val at = System.currentTimeMillis() + minutes.coerceIn(SOONEST, LATEST) * 60_000L
         context.getSystemService(AlarmManager::class.java).setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, alarm(context, vin))
-        Log.i("Car", "charge watch [$vin]: next look in $minutes min")
+        Log.i("Gnist", "charge watch [$vin]: next look in $minutes min")
     }
 
     fun cancel(context: Context, vin: String) {
@@ -125,7 +125,7 @@ object ChargeWatch {
             val named = if (savedName != null) parsed.copy(name = savedName) else parsed
             judgeCharge(named, (nowSeconds() - reading.at) / 60)
         } catch (e: Exception) {
-            Log.i("Car", "charge watch [$target]: could not look: $e")
+            Log.i("Gnist", "charge watch [$target]: could not look: $e")
             Verdict.Later(15)
         }
         when (verdict) {
@@ -153,7 +153,7 @@ class ChargeReceiver : BroadcastReceiver() {
                 if (intent.getBooleanExtra("sample", false)) ChargeWatch.tell(context.applicationContext, Demo.VIN_3, "Demo is charged", "At 80%, 238 mi.")
                 else withTimeout(8_000) { ChargeWatch.look(context.applicationContext, vin) }
             } catch (e: Exception) {
-                Log.i("Car", "charge watch: $e")
+                Log.i("Gnist", "charge watch: $e")
             } finally {
                 pending.finish()
             }
