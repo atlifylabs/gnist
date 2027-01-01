@@ -1,4 +1,4 @@
-# Gnist
+# <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/atlifylabs/standards/main/assets/logos/gnist-dark.svg"><img src="https://raw.githubusercontent.com/atlifylabs/standards/main/assets/logos/gnist-light.svg" width="40" height="40" align="center" alt=""></picture> Gnist
 
 > **Spark** (*gnist*) · Offline-first Bluetooth Low Energy Tesla phone key and monochrome E-Ink remote for Android and the Mudita Kompakt.
 
