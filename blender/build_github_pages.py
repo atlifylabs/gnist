@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build the self-contained Calm Car GitHub Pages interactive preview (`docs/index.html`)
+Build the self-contained Gnist GitHub Pages interactive preview (`docs/index.html`)
 from all 7 canonical Tesla vector assets in `app/src/main/assets/car_models/*.json`.
 
 Pure Python 3 (standard library only; no Blender required). Run whenever any model JSON
@@ -80,9 +80,16 @@ def build_html(models: dict) -> str:
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <link rel="icon" href="icon.svg" type="image/svg+xml"/>
-<title>Calm Car — Interactive Tesla Preview</title>
+<title>Gnist vehicle preview</title>
 <style>
   :root {{ --ink: #000; --paper: #fff; }}
+  @media (prefers-color-scheme: dark) {{
+    :root {{ --ink: #fff; --paper: #000; color-scheme: dark; }}
+    svg [fill="#ffffff" i] {{ fill: var(--paper); }}
+    svg [fill="#000000"] {{ fill: var(--ink); }}
+    svg [stroke="#ffffff" i] {{ stroke: var(--paper); }}
+    svg [stroke="#000000"] {{ stroke: var(--ink); }}
+  }}
   * {{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }}
   html, body {{ margin: 0; padding: 0; background: var(--paper); color: var(--ink); }}
   body {{
@@ -215,8 +222,8 @@ def build_html(models: dict) -> str:
 <body>
   <header>
     <div>
-      <h1>Calm Car — Interactive Tesla Preview</h1>
-      <p class="sub">Official Tesla geometry rendered via Blender Freestyle for Mudita Kompakt e-ink. <a href="https://github.com/kongeskog/calm-car">GitHub &rarr;</a></p>
+      <h1>Gnist vehicle preview</h1>
+      <p class="sub">Official Tesla geometry rendered via Blender Freestyle for Mudita Kompakt e-ink. <a href="https://github.com/atlifylabs/gnist">GitHub &rarr;</a></p>
     </div>
   </header>
 
@@ -227,7 +234,7 @@ def build_html(models: dict) -> str:
   <div class="studio">
     <div id="stage" class="stage-box">
       <div class="stage-wrap">
-        <svg id="car-svg" class="car-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 254" width="440" height="254" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Calm Car preview"></svg>
+        <svg id="car-svg" class="car-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 254" width="440" height="254" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Gnist preview"></svg>
       </div>
       <div class="toolbar">
         <button class="tog sm" id="btn-scale" type="button" onclick="toggleScale()">Kompakt 1:1</button>
@@ -381,7 +388,7 @@ function renderModel(modelId) {{
   svg.setAttribute('viewBox', `0 0 ${{model.w}} ${{model.h}}`);
   svg.setAttribute('width', String(model.w));
   svg.setAttribute('height', String(model.h));
-  svg.setAttribute('aria-label', `Calm Car ${{model.label}} preview`);
+  svg.setAttribute('aria-label', `Gnist ${{model.label}} preview`);
 
   const frag = document.createDocumentFragment();
   const bgRect = document.createElementNS(SVG_NS, 'rect');

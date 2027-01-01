@@ -895,9 +895,16 @@ def export_all_svgs_and_preview(layers: List[Layer], out_dir: Path, pages_dir: O
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>{fav_tag}
-<title>Calm Car — Tesla Model 3 E-Ink SVG Studio</title>
+<title>Gnist Model 3 SVG studio</title>
 <style>
   :root {{ --ink: #000; --paper: #fff; }}
+  @media (prefers-color-scheme: dark) {{
+    :root {{ --ink: #fff; --paper: #000; color-scheme: dark; }}
+    svg [fill="#ffffff" i] {{ fill: var(--paper); }}
+    svg [fill="#000000"] {{ fill: var(--ink); }}
+    svg [stroke="#ffffff" i] {{ stroke: var(--paper); }}
+    svg [stroke="#000000"] {{ stroke: var(--ink); }}
+  }}
   * {{ box-sizing: border-box; }}
   body {{
     margin: 0; padding: 24px; background: var(--paper); color: var(--ink);
@@ -947,8 +954,8 @@ def export_all_svgs_and_preview(layers: List[Layer], out_dir: Path, pages_dir: O
 </style>
 </head>
 <body>
-  <h1>Calm Car — Tesla Model 3 E-Ink Visualization</h1>
-  <p class="sub">Pure black &amp; white (#000 / #FFF) layered front-left 3/4 vector calibrated to the Tesla mobile app for Mudita Kompakt (480&times;800 e-ink). <a href="https://github.com/kongeskog/calm-car">GitHub &rarr;</a></p>
+  <h1>Gnist Model 3 E-Ink preview</h1>
+  <p class="sub">Pure black &amp; white (#000 / #FFF) layered front-left 3/4 vector calibrated to the Tesla mobile app for Mudita Kompakt (480&times;800 e-ink). <a href="https://github.com/atlifylabs/gnist">GitHub &rarr;</a></p>
 
   <div class="studio">
     <div id="stage" class="stage-box">

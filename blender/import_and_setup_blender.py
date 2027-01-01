@@ -2,7 +2,7 @@
 """
 Import Tesla's official 2017-2023 Model 3 (`3_High.glb` + `cables/US.glb`) extracted from
 the user's own Tesla Android bundle into Blender 4.2 LTS, configure dual pure B&W
-Freestyle styles (`outline` & `eink`), bake all 16 Calm Car vehicle states using Tesla's
+Freestyle styles (`outline` & `eink`), bake all 16 Gnist vehicle states using Tesla's
 built-in glTF closure animations, and set up the exact Tesla mobile-app 3/4 camera plus
 4 orthographic technical blueprint cameras.
 
@@ -32,7 +32,7 @@ UNREAL_JSON = EXTRACTED_DIR / "unreal.json"
 OUT_BLEND = SCRIPT_DIR / "tesla_model3_official_freestyle.blend"
 
 # ---------------------------------------------------------------------------
-# Calm Car 16 States & Render Constants
+# Gnist 16 States & Render Constants
 # ---------------------------------------------------------------------------
 VIEW_3Q_W = 440
 VIEW_3Q_H = 254
@@ -757,7 +757,7 @@ def _look_at(cam_obj: bpy.types.Object, target: Vector) -> None:
 def _build_cameras(col_cams: bpy.types.Collection, car_height: float) -> None:
     # 1. Cam_CalmCar_3Q — calibrated to Tesla mobile app's exact `parked` preset (unreal.json: fov=40 deg,
     #    elevation ~21.4 deg, azimuth ~41.5 deg off nose toward driver's left +X), tightly framed for 440x254
-    #    while leaving headroom for open trunk/frunk/doors and clear top-left for Calm Car's battery status!
+    #    while leaving headroom for open trunk/frunk/doors and clear top-left for Gnist's battery status!
     az = math.radians(41.5)
     el = math.radians(21.5)
     dist = 5.45
@@ -1308,7 +1308,7 @@ def build_official_blend() -> None:
     _build_roof_dividers_on_glass(col_roof_surface, mat_white)
     overlay_groups = _build_status_overlays(col_ov_solid, col_ov_hl, mat_white, mat_black)
 
-    # 6. Bake ALL 16 Calm Car States onto timeline frames 1..16 using Tesla's exact factory Actions!
+    # 6. Bake ALL 16 Gnist States onto timeline frames 1..16 using Tesla's exact factory Actions!
     scene.frame_start = 1
     scene.frame_end = len(CALM_CAR_STATES)
 
@@ -1352,7 +1352,7 @@ def build_official_blend() -> None:
         _set_vis_keyframe(overlay_groups["sentry"], st.sentry, frame_idx)
         _set_vis_keyframe(overlay_groups["headlights"], st.headlights, frame_idx)
 
-    # Set CONSTANT interpolation so scrubbing frames 1..16 snaps cleanly between Calm Car states!
+    # Set CONSTANT interpolation so scrubbing frames 1..16 snaps cleanly between Gnist states!
     for obj in bpy.data.objects:
         if obj.animation_data and obj.animation_data.action:
             for fc in obj.animation_data.action.fcurves:

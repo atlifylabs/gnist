@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-time Tesla setup for Calm Car, run on the PC. Standard library only.
+"""One-time Tesla setup for Gnist, run on the PC. Standard library only.
 
     tools/tesla.py doctor     go through the setup and say what is in place and what is missing; changes nothing
     tools/tesla.py check      test the client ID and secret, and say whether they alone can see the car

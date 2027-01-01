@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate compact pure black-and-white 20-layer opaque-outline vector JSON assets for all 7
-Calm Car Tesla vehicle models under `app/src/main/assets/car_models/<id>.json`:
+Gnist Tesla vehicle models under `app/src/main/assets/car_models/<id>.json`:
 
   - model_3          : Model 3 (2017-2023)     [from existing verified model3_layers.json]
   - model_3_highland : Model 3 (2024+ Highland)[from extracted/poppyseed]

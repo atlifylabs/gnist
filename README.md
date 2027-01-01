@@ -43,11 +43,17 @@ Launch with a synthetic demo vehicle.
 adb shell am start -n com.kongeskog.car/.MainActivity --ez demo true
 ```
 
+## Tesla account setup
+
+Bluetooth pairing works without a Tesla account. For remote access, open [the setup helper](tools/tesla.py) on your computer and read the configuration example at the top of the file. It lists the settings for your own developer app and the steps for hosting the public key, registering the domain and linking your phone.
+
+Run `python3 tools/tesla.py doctor` to see which steps are missing. It checks configured services and the connected phone without sending vehicle commands. Keep `local.properties` and private keys out of Git.
+
 ## Technical Notes
 
 - **Package continuity:** The Android `applicationId` remains `com.kongeskog.car` (launcher label **Gnist**) so existing devices upgrade in place without re-pairing BLE keys.
 - **Independent project:** Gnist is not affiliated with or endorsed by Tesla or Mudita.
-- **Screenshots:** Stored under `docs/screenshots/` for [atlify.com/gnist](https://atlify.com/gnist).
+- **Screenshots:** [atlify.com/gnist](https://atlify.com/gnist) uses paired light and dark demo captures from [the website repository](https://github.com/atlifylabs/web/tree/main/public/media/gnist).
 
 ## License
 

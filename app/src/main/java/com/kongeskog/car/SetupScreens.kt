@@ -321,7 +321,7 @@ fun AccountScreen(onBack: () -> Unit, onKeys: () -> Unit, onCost: () -> Unit) {
             // The one part of the app that cannot be done on the phone alone, so it says so before anything else.
             if (Store.clientId.isBlank()) Guide(
                 "", "Set up on a computer first",
-                "A Tesla account lets the app reach the car from anywhere. Tesla requires a free developer app and a one-time setup from a computer.\n\nThe steps are at github.com/kongeskog/calm-car",
+                "A Tesla account lets the app reach the car from anywhere. Tesla requires a free developer app and a one-time setup from a computer.\n\nSee Tesla account setup at github.com/atlifylabs/gnist",
             ) {}
             LineRow("Client ID and secret", onClick = onKeys) { Value(if (Store.clientId.isNotBlank() && Store.hasSecret) "Set" else "Not set") }
             if (!Repo.demo && Store.clientId.isNotBlank()) {

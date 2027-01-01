@@ -2,8 +2,8 @@
 """
 Extract a 20-layer painter's-ordered official Tesla Model 3 Freestyle SVG from
 `tesla_model3_official_freestyle.blend` and build:
-  1. `calm-car/blender/output/model3_layers.json` (reusable vector ops for web & Android Compose)
-  2. `calm-car/docs/index.html` (single-file mobile-first interactive preview for GitHub Pages)
+  1. `gnist/blender/output/model3_layers.json` (reusable vector ops for web & Android Compose)
+  2. `gnist/docs/index.html` (single-file mobile-first interactive preview for GitHub Pages)
 
 Every moving part (doors, windows, mirrors, frunk, trunk, charge port, US NACS cable,
 climate waves, sentry eye, headlight beams) is extracted with exact 1-sample Cycles
@@ -1113,17 +1113,17 @@ def build_docs_html(
         '<a href="viewer3d.html">Open 3D Viewer &rarr;</a>'
         if local_preview
         else 'Official Model 3 geometry rendered via Blender Freestyle for Mudita Kompakt e-ink. '
-        '<a href="https://github.com/kongeskog/calm-car">GitHub &rarr;</a>'
+        '<a href="https://github.com/atlifylabs/gnist">GitHub &rarr;</a>'
     )
     title = (
-        "Calm Car — Local Model 3 Preview"
+        "Gnist local Model 3 preview"
         if local_preview
-        else "Calm Car — Tesla Model 3 Interactive Preview"
+        else "Gnist interactive Model 3 preview"
     )
     h1 = (
-        "Calm Car — Local Model 3 SVG Preview"
+        "Gnist local Model 3 SVG preview"
         if local_preview
-        else "Calm Car — Tesla Model 3 Preview"
+        else "Gnist Model 3 preview"
     )
     outline_on = ' class="on"' if default_style == "outline" else ""
     eink_on = ' class="on"' if default_style == "eink" else ""
@@ -1136,6 +1136,13 @@ def build_docs_html(
 <title>{title}</title>
 <style>
   :root {{ --ink: #000; --paper: #fff; }}
+  @media (prefers-color-scheme: dark) {{
+    :root {{ --ink: #fff; --paper: #000; color-scheme: dark; }}
+    svg [fill="#ffffff" i] {{ fill: var(--paper); }}
+    svg [fill="#000000"] {{ fill: var(--ink); }}
+    svg [stroke="#ffffff" i] {{ stroke: var(--paper); }}
+    svg [stroke="#000000"] {{ stroke: var(--ink); }}
+  }}
   * {{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }}
   html, body {{ margin: 0; padding: 0; background: var(--paper); color: var(--ink); }}
   body {{
@@ -1175,9 +1182,9 @@ def build_docs_html(
 
   /* Live E-Ink <-> Outline style switching */
   .car-svg.mode-eink .eink-fill {{ display: inline; }}
-  .car-svg.mode-eink .interior-stroke {{ stroke: #FFFFFF; }}
+  .car-svg.mode-eink .interior-stroke {{ stroke: var(--paper); }}
   .car-svg.mode-outline .eink-fill {{ display: none; }}
-  .car-svg.mode-outline .interior-stroke {{ stroke: #000000; }}
+  .car-svg.mode-outline .interior-stroke {{ stroke: var(--ink); }}
 
   .toolbar {{
     width: 100%;

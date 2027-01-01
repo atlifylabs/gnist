@@ -22,13 +22,13 @@ from pathlib import Path
 
 MODELS_ENDPOINT = "https://models.github.ai/inference/chat/completions"
 DEFAULT_MODEL = "openai/gpt-4o-mini"
-USER_AGENT = "CalmCar-ReleaseNotes/1.0 (+https://github.com/kongeskog/calm-car)"
-REPO_URL = "https://github.com/kongeskog/calm-car"
+USER_AGENT = "Gnist-ReleaseNotes/1.0 (+https://github.com/atlifylabs/gnist)"
+REPO_URL = "https://github.com/atlifylabs/gnist"
 MAX_CONTEXT_CHARS = 6000
 HTTP_TIMEOUT = 30
 
 SYSTEM_PROMPT = (
-    "You write concise, factual, user-facing release notes for Calm Car, a minimalist "
+    "You write concise, factual, user-facing release notes for Gnist, a minimalist "
     "E Ink Tesla remote and Bluetooth phone key app for the Mudita Kompakt (Android).\n"
     "Rules:\n"
     "- Output Markdown starting with `### What's changed` followed by 2 to 6 bullet points.\n"
@@ -132,7 +132,7 @@ def call_github_models(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Generate Calm Car release notes via GitHub Models")
+    parser = argparse.ArgumentParser(description="Generate Gnist release notes via GitHub Models")
     parser.add_argument("--ref", default="HEAD", help="Target git tag or ref (default: HEAD)")
     parser.add_argument("--prev-tag", default="", help="Previous tag (auto-detected if omitted)")
     parser.add_argument(
@@ -177,8 +177,8 @@ def main(argv: list[str] | None = None) -> int:
         notes = (
             f"{notes}\n\n"
             f"### Installing\n\n"
-            f"```bash\nadb install -r Calm-Car-{ver}.apk\n```\n\n"
-            f"Installs over any earlier version and keeps your setup, keys, and vehicles."
+            f"```bash\nadb install -r gnist-{ver}-android.apk\n```\n\n"
+            f"Use the same signing key as your installed version to keep your settings and vehicle pairing."
         )
         if prev:
             notes = f"{notes}\n\n**Full Changelog**: {REPO_URL}/compare/{prev}...{args.ref}"
