@@ -42,7 +42,7 @@ AUTH = "https://fleet-auth.prd.vn.cloud.tesla.com/oauth2/v3/token"
 AUTHORIZE = "https://auth.tesla.com/oauth2/v3/authorize"
 BASES = {"na": "https://fleet-api.prd.na.vn.cloud.tesla.com", "eu": "https://fleet-api.prd.eu.vn.cloud.tesla.com"}
 SCOPES = "openid offline_access vehicle_device_data vehicle_location vehicle_cmds vehicle_charging_cmds"
-PACKAGE = "com.kongeskog.car"
+PACKAGE = "com.atlify.gnist"
 WELL_KNOWN = "/.well-known/appspecific/com.tesla.3p.public-key.pem"
 
 

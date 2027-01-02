@@ -8,7 +8,7 @@ syntax = "proto3";
 
 package Passive;
 
-option java_package = "com.kongeskog.car.passive";
+option java_package = "com.atlify.gnist.passive";
 option java_outer_classname = "Passive";
 
 enum AuthenticationLevel_E {

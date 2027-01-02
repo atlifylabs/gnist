@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate `app/src/main/java/com/kongeskog/car/CarVisual.kt` from the exact same
+Generate `app/src/main/java/com/atlify/gnist/CarVisual.kt` from the exact same
 20-layer official Tesla Model 3 Blender Freestyle geometry (`model3_layers.json`)
 used in `docs/index.html`.
 """
@@ -15,7 +15,7 @@ from typing import List
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 LAYERS_JSON = SCRIPT_DIR / "output" / "model3_layers.json"
-OUT_KT = REPO_ROOT / "app" / "src" / "main" / "java" / "com" / "kongeskog" / "car" / "CarVisual.kt"
+OUT_KT = REPO_ROOT / "app" / "src" / "main" / "java" / "com" / "atlify" / "gnist" / "CarVisual.kt"
 
 
 def _split_stroke_d(d: str, max_chars: int = 8000) -> List[str]:
@@ -92,7 +92,7 @@ def generate_car_visual_kt() -> None:
         if kt_ops:
             map_entries.append(f'    "{lid}" to listOf(\n' + "\n".join(kt_ops) + "\n    ),")
 
-    kt_source = f"""package com.kongeskog.car
+    kt_source = f"""package com.atlify.gnist
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.aspectRatio

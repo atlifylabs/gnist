@@ -40,7 +40,7 @@ A debug key cannot replace a production signature. If the installer rejects the 
 Launch with a synthetic demo vehicle.
 
 ```bash
-adb shell am start -n com.kongeskog.car/.MainActivity --ez demo true
+adb shell am start -n com.atlify.gnist/.MainActivity --ez demo true
 ```
 
 ## Tesla account setup
@@ -51,7 +51,7 @@ Run `python3 tools/tesla.py doctor` to see which steps are missing. It checks co
 
 ## Technical Notes
 
-- **Package continuity:** The Android `applicationId` remains `com.kongeskog.car` (launcher label **Gnist**) so existing devices upgrade in place without re-pairing BLE keys.
+- **Android ID** `com.atlify.gnist` installs separately from earlier packages. Keep a working vehicle key available and pair the new app before retiring the old one.
 - **Independent project:** Gnist is not affiliated with or endorsed by Tesla or Mudita.
 - **Screenshots:** [atlify.com/gnist](https://atlify.com/gnist) uses paired light and dark demo captures from [the website repository](https://github.com/atlifylabs/web/tree/main/public/media/gnist).
 

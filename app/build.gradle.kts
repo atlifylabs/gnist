@@ -22,11 +22,11 @@ val apiBase = when (key("tesla.region").lowercase()) {
 }
 
 android {
-    namespace = "com.kongeskog.car"
+    namespace = "com.atlify.gnist"
     compileSdk = 35
     buildToolsVersion = "34.0.0"
     defaultConfig {
-        applicationId = "com.kongeskog.car"
+        applicationId = "com.atlify.gnist"
         minSdk = 31
         targetSdk = 31 // the Kompakt runs Android 12
         versionCode = 1007001

@@ -8,7 +8,7 @@ Single source of truth for:
   - assets/model3/model3-highland-master.svg          (layered master SVG with toggleable <g id="...">)
   - assets/model3/variants/*.svg                      (16 standalone per-state SVGs)
   - assets/model3/preview.html                        (interactive preview studio + gallery)
-  - app/src/main/java/com/kongeskog/car/CarVisual.kt  (Jetpack Compose Canvas renderer)
+  - app/src/main/java/com/atlify/gnist/CarVisual.kt  (Jetpack Compose Canvas renderer)
 """
 
 import math
@@ -1127,7 +1127,7 @@ sync();
 
 def export_kotlin_compose(layers: List[Layer], out_kt: Path):
     lines = [
-        "package com.kongeskog.car",
+        "package com.atlify.gnist",
         "",
         "import androidx.compose.foundation.Canvas",
         "import androidx.compose.foundation.layout.aspectRatio",
@@ -1383,7 +1383,7 @@ def main():
 
     if "--export" in sys.argv or len(sys.argv) == 1:
         export_all_svgs_and_preview(layers, root / "assets" / "model3", pages_dir=root / "docs")
-        export_kotlin_compose(layers, root / "app" / "src" / "main" / "java" / "com" / "kongeskog" / "car" / "CarVisual.kt")
+        export_kotlin_compose(layers, root / "app" / "src" / "main" / "java" / "com" / "atlify" / "gnist" / "CarVisual.kt")
 
 
 if __name__ == "__main__":
