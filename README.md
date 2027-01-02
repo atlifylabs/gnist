@@ -1,6 +1,6 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/atlifylabs/standards/main/assets/logos/gnist-dark.svg"><img src="https://raw.githubusercontent.com/atlifylabs/standards/main/assets/logos/gnist-light.svg" width="40" height="40" align="center" alt=""></picture> Gnist (Spark)
 
-> Offline-first Bluetooth Low Energy Tesla phone key and monochrome E-Ink remote for Android and the Mudita Kompakt.
+> Use your Android phone as an offline Bluetooth key for a compatible car. A minimalist E-Ink remote gives you quick access to locks, climate and charging.
 
 [atlify.com/gnist](https://atlify.com/gnist) · [Releases](https://github.com/atlifylabs/gnist/releases/latest) · `Apache-2.0`
 
@@ -43,7 +43,9 @@ Launch with a synthetic demo vehicle.
 adb shell am start -n com.atlify.gnist/.MainActivity --ez demo true
 ```
 
-## Tesla account setup
+## Vehicle compatibility and account setup
+
+Gnist uses the Tesla Vehicle Command Protocol. The Bluetooth key requires a car that supports phone key pairing. The app includes illustrations for Model 3, Model Y, Model S, Model X and Cybertruck.
 
 Bluetooth pairing works without a Tesla account. For remote access, open [the setup helper](tools/tesla.py) on your computer and read the configuration example at the top of the file. It lists the settings for your own developer app and the steps for hosting the public key, registering the domain and linking your phone.
 
