@@ -246,7 +246,7 @@ def deliver(name, content):
     """Leaves a file where only adb and the app can reach it. The app takes it in and deletes it when next opened."""
     serial = phone()
     if serial is None:
-        return "No Kompakt on adb."
+        return "No supported phone found over adb."
     folder = f"/sdcard/Android/data/{PACKAGE}/files"
     done = adb("-s", serial, "shell", f"mkdir -p {folder} && cat > {folder}/{name}", stdin=content)
     return None if done.returncode == 0 else f"Could not write to the phone: {done.stderr.decode().strip()}"
@@ -314,7 +314,7 @@ def cmd_pair(values):
     link = f"https://tesla.com/_ak/{domain}"
     serial = phone()
     if serial is None:
-        sys.exit(f"No Kompakt on adb. Open this link on a phone with the Tesla app, near the car:\n  {link}")
+        sys.exit(f"No supported phone found over adb. Open this link on a phone with the Tesla app, near the car:\n  {link}")
     adb("-s", serial, "shell", "am", "start", "-a", "android.intent.action.VIEW", "-d", link, "com.teslamotors.tesla")
     print("The Tesla app on the phone should now ask to add the key. Approve it with the car in reach.")
 
@@ -374,7 +374,7 @@ def cmd_doctor(values):
                      "Set the app's Allowed origin URL to the domain, then run 'tools/tesla.py register'.")
     print("On the phone")
     serial = phone()
-    if line(serial is not None, "Kompakt connected over adb", "Connect it and allow USB debugging."):
+    if line(serial is not None, "Supported phone connected over adb", "Connect it and allow USB debugging."):
         packages = adb("-s", serial, "shell", "pm", "list", "packages", PACKAGE).stdout.decode()
         line(f"package:{PACKAGE}" in packages, "app installed", "Install the APK from the latest release.")
         print("  The app's own Tesla account page (the gear) shows the rest: sign-in and the key on the car.")

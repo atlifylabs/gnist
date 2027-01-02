@@ -1112,7 +1112,7 @@ def build_docs_html(
         'Local Model 3 preview — opaque glass, roof dividers + camera notch, transparent headlights, centered Climate &amp; Sentry. '
         '<a href="viewer3d.html">Open 3D Viewer &rarr;</a>'
         if local_preview
-        else 'Official Model 3 geometry rendered via Blender Freestyle for Mudita Kompakt e-ink. '
+        else 'Official Model 3 geometry rendered via Blender Freestyle for E-Ink phones. '
         '<a href="https://github.com/atlifylabs/gnist">GitHub &rarr;</a>'
     )
     title = (
@@ -1178,7 +1178,7 @@ def build_docs_html(
     justify-content: center;
   }}
   .car-svg {{ display: block; width: 100%; height: auto; max-height: 300px; }}
-  .stage-box.kompakt .car-svg {{ width: 320px; max-width: 100%; border: 1px dashed var(--ink); }}
+  .stage-box.phone-size .car-svg {{ width: 320px; max-width: 100%; border: 1px dashed var(--ink); }}
 
   /* Live E-Ink <-> Outline style switching */
   .car-svg.mode-eink .eink-fill {{ display: inline; }}
@@ -1300,7 +1300,7 @@ def build_docs_html(
           <button id="btn-eink"{eink_on} type="button" onclick="setStyle('eink')">E-Ink</button>
         </div>
 {glass_seg}
-        <button class="tog sm" id="btn-scale" type="button" onclick="toggleScale()">Kompakt 1:1</button>
+        <button class="tog sm" id="btn-scale" type="button" onclick="toggleScale()">Phone 1:1</button>
         <button class="tog sm" type="button" onclick="downloadCurrent()">Download SVG</button>
       </div>
     </div>
@@ -1472,8 +1472,8 @@ function applyPreset(p) {{
 
 function toggleScale() {{
   const el = document.getElementById('stage');
-  el.classList.toggle('kompakt');
-  document.getElementById('btn-scale').classList.toggle('on', el.classList.contains('kompakt'));
+  el.classList.toggle('phone-size');
+  document.getElementById('btn-scale').classList.toggle('on', el.classList.contains('phone-size'));
 }}
 
 function downloadCurrent() {{

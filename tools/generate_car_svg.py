@@ -2,7 +2,7 @@
 """
 2024+ Tesla Model 3 Highland (Tesla mobile app front-left 3/4 view) SVG generator,
 calibrated pixel-for-pixel to official Tesla mobile app screenshots (closed & open trunk)
-and optimized for pure black-and-white e-ink displays (Mudita Kompakt).
+and optimized for pure black-and-white E-Ink phone displays.
 
 Single source of truth for:
   - assets/model3/model3-highland-master.svg          (layered master SVG with toggleable <g id="...">)
@@ -922,8 +922,8 @@ def export_all_svgs_and_preview(layers: List[Layer], out_dir: Path, pages_dir: O
     border: 2px solid var(--ink); border-radius: 10px; padding: 16px;
     display: flex; flex-direction: column; align-items: center; gap: 12px;
   }}
-  .stage-box.kompakt #car-svg {{ width: 320px; height: auto; border: 1px dashed var(--ink); }}
-  .stage-box:not(.kompakt) #car-svg {{ width: 100%; height: auto; }}
+  .stage-box.phone-size #car-svg {{ width: 320px; height: auto; border: 1px dashed var(--ink); }}
+  .stage-box:not(.phone-size) #car-svg {{ width: 100%; height: auto; }}
   .controls {{
     border: 2px solid var(--ink); border-radius: 10px; padding: 16px;
     display: flex; flex-direction: column; gap: 14px;
@@ -955,13 +955,13 @@ def export_all_svgs_and_preview(layers: List[Layer], out_dir: Path, pages_dir: O
 </head>
 <body>
   <h1>Gnist Model 3 E-Ink preview</h1>
-  <p class="sub">Pure black &amp; white (#000 / #FFF) layered front-left 3/4 vector calibrated to the Tesla mobile app for Mudita Kompakt (480&times;800 e-ink). <a href="https://github.com/atlifylabs/gnist">GitHub &rarr;</a></p>
+  <p class="sub">Pure black &amp; white (#000 / #FFF) layered front-left 3/4 vector calibrated to the Tesla mobile app for an E-Ink phone (480&times;800). <a href="https://github.com/atlifylabs/gnist">GitHub &rarr;</a></p>
 
   <div class="studio">
     <div id="stage" class="stage-box">
       {inline_master_id}
       <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-        <button class="tog" id="btn-scale" onclick="toggleScale()">Kompakt 1:1 Width</button>
+        <button class="tog" id="btn-scale" onclick="toggleScale()">Phone 1:1 Width</button>
         <button class="tog" onclick="downloadCurrent()">Download Current Combo SVG</button>
       </div>
     </div>
@@ -1087,8 +1087,8 @@ function applyPreset(p) {{
 
 function toggleScale() {{
   const el = document.getElementById('stage');
-  el.classList.toggle('kompakt');
-  document.getElementById('btn-scale').classList.toggle('on', el.classList.contains('kompakt'));
+  el.classList.toggle('phone-size');
+  document.getElementById('btn-scale').classList.toggle('on', el.classList.contains('phone-size'));
 }}
 
 function downloadSvgNode(node, filename) {{

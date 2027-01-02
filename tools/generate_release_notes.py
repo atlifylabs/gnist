@@ -29,7 +29,7 @@ HTTP_TIMEOUT = 30
 
 SYSTEM_PROMPT = (
     "You write concise, factual, user-facing release notes for Gnist, a minimalist "
-    "E Ink Tesla remote and Bluetooth phone key app for the Mudita Kompakt (Android).\n"
+    "E Ink Tesla remote and Bluetooth phone key app for Android phones.\n"
     "Rules:\n"
     "- Output Markdown starting with `### What's changed` followed by 2 to 6 bullet points.\n"
     "- Start each bullet with a short **bold lead-in:** followed by a plain-English summary.\n"

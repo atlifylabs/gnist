@@ -58,7 +58,7 @@
     justify-content: center;
   }
   .car-svg { display: block; width: 100%; max-width: 100%; height: auto; max-height: 300px; }
-  .stage-box.kompakt .car-svg { width: 320px; max-width: 100%; border: 1px dashed var(--ink); }
+  .stage-box.phone-size .car-svg { width: 320px; max-width: 100%; border: 1px dashed var(--ink); }
 
   .toolbar {
     width: 100%;
@@ -147,7 +147,7 @@
   <header>
     <div>
       <h1>Gnist vehicle preview</h1>
-      <p class="sub">Official Tesla geometry rendered via Blender Freestyle for Mudita Kompakt e-ink. <a href="https://github.com/atlifylabs/gnist">GitHub &rarr;</a></p>
+      <p class="sub">Official Tesla geometry rendered via Blender Freestyle for E-Ink phones. <a href="https://github.com/atlifylabs/gnist">GitHub &rarr;</a></p>
     </div>
   </header>
 
@@ -167,7 +167,7 @@
         <svg id="car-svg" class="car-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 254" width="440" height="254" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Gnist preview"></svg>
       </div>
       <div class="toolbar">
-        <button class="tog sm" id="btn-scale" type="button" onclick="toggleScale()">Kompakt 1:1</button>
+        <button class="tog sm" id="btn-scale" type="button" onclick="toggleScale()">Phone 1:1</button>
         <button class="tog sm" type="button" onclick="downloadCurrent()">Download SVG</button>
       </div>
     </div>
@@ -438,8 +438,8 @@ function applyPreset(p) {
 
 function toggleScale() {
   const el = document.getElementById('stage');
-  el.classList.toggle('kompakt');
-  document.getElementById('btn-scale').classList.toggle('on', el.classList.contains('kompakt'));
+  el.classList.toggle('phone-size');
+  document.getElementById('btn-scale').classList.toggle('on', el.classList.contains('phone-size'));
 }
 
 function downloadCurrent() {
